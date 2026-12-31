@@ -1,4 +1,4 @@
-const C="bible-life-v2";
+const C="bible-life-v3";
 const CORE=["./", "index.html", "manifest.webmanifest", "icon.svg", "favicon-32.png", "favicon-16.png", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "versions/asv.txt", "versions/ylt.txt", "versions/bbe.txt", "versions/wbt.txt", "versions/nheb.txt", "versions/wenli.txt"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
